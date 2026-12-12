@@ -42,9 +42,11 @@ struct LiveWageTaxCatalog {
         self.profilesByID = Dictionary(uniqueKeysWithValues: table.locations.map { ($0.id, $0) })
     }
 
-    init(bundle: Bundle) {
+    // Loads the bundled table for the given year, so a release that bundles next year's rules
+    // switches over on January 1 without an app update.
+    init(bundle: Bundle, taxYear: Int = Calendar(identifier: .gregorian).component(.year, from: .now)) {
         do {
-            let table = try LiveWageTaxTable.loadBundled(bundle: bundle)
+            let table = try LiveWageTaxTable.loadBundled(bundle: bundle, taxYear: taxYear)
             self.init(table: table)
         } catch {
             taxCatalogLogger.error("Tax catalog fallback engaged: \(error.localizedDescription, privacy: .public)")
@@ -88,13 +90,33 @@ struct LiveWageTaxCatalog {
 }
 
 struct LiveWageTaxTable: Decodable {
+    static let resourcePrefix = "LiveWageTaxData"
+
     let taxYear: Int
     let federal: FederalTaxTable
     let fica: FICATaxTable
+    let retirementDeferralLimit: Double
     let locations: [LocationTaxProfile]
 
-    static func loadBundled(bundle: Bundle = .main) throws -> LiveWageTaxTable {
-        guard let url = bundle.url(forResource: "LiveWageTaxData2026", withExtension: "json") else {
+    // Years with a bundled LiveWageTaxData<year>.json, oldest first.
+    static func bundledYears(in bundle: Bundle) -> [Int] {
+        (bundle.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
+            .map { $0.deletingPathExtension().lastPathComponent }
+            .filter { $0.hasPrefix(resourcePrefix) }
+            .compactMap { Int($0.dropFirst(resourcePrefix.count)) }
+            .sorted()
+    }
+
+    // The newest table that isn't for a later year; before the first bundled year, the earliest one.
+    static func bestYear(for taxYear: Int, among years: [Int]) -> Int? {
+        years.last(where: { $0 <= taxYear }) ?? years.first
+    }
+
+    static func loadBundled(bundle: Bundle = .main, taxYear: Int) throws -> LiveWageTaxTable {
+        guard
+            let year = bestYear(for: taxYear, among: bundledYears(in: bundle)),
+            let url = bundle.url(forResource: "\(resourcePrefix)\(year)", withExtension: "json")
+        else {
             throw LiveWageTaxCatalogDataError.missingBundledFile
         }
 
@@ -156,6 +178,7 @@ struct LiveWageTaxTable: Decodable {
                     headOfHousehold: 200_000
                 )
             ),
+            retirementDeferralLimit: 24_500,
             locations: []
         )
     }
@@ -168,9 +191,9 @@ enum LiveWageTaxCatalogDataError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingBundledFile:
-            return "LiveWageTaxData2026.json is missing from the app bundle."
+            return "No bundled tax data file was found in the app bundle."
         case .decodeFailed(let message):
-            return "Unable to decode LiveWageTaxData2026.json: \(message)"
+            return "Unable to decode the bundled tax data: \(message)"
         }
     }
 }

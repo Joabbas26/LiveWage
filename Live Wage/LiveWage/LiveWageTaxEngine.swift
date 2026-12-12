@@ -14,6 +14,10 @@ enum LiveWageTaxEngine {
         catalog.table.taxYear
     }
 
+    static var retirementDeferralLimit: Double {
+        catalog.table.retirementDeferralLimit
+    }
+
     static var loadingIssue: LiveWageTaxCatalogLoadIssue? {
         catalog.loadingIssue
     }
@@ -26,13 +30,17 @@ enum LiveWageTaxEngine {
         catalog.profileIfAvailable(for: location) != nil
     }
 
-    static func estimate(for configuration: EarningsConfiguration) -> EarningsEstimate {
+    // `catalog` defaults to the current year's bundled table; tests pass a specific year.
+    static func estimate(
+        for configuration: EarningsConfiguration,
+        catalog: LiveWageTaxCatalog = .shared
+    ) -> EarningsEstimate {
         let annualBasePay = configuration.annualBaseIncome
         let annualBonus = configuration.annualBonusAmount
         let annualGross = configuration.annualGrossIncome
         let annualPretaxBenefits = configuration.annualPretaxBenefits
         let annualRetirementContribution = configuration.annualRetirementContribution
-        let locationProfile = profile(for: configuration.location)
+        let locationProfile = catalog.profile(for: configuration.location)
 
         let federalTaxableIncome = max(
             configuration.annualTaxableWagesForFederal
@@ -96,7 +104,7 @@ enum LiveWageTaxEngine {
             localIncomeTax: localIncomeTax,
             socialSecurityTax: socialSecurityTax,
             medicareTax: medicareTax,
-            taxYear: taxYear
+            taxYear: catalog.table.taxYear
         )
     }
 

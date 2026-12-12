@@ -253,7 +253,10 @@ struct LocationOption: RawRepresentable, CaseIterable, Codable, Identifiable, Eq
 }
 
 struct EarningsConfiguration: Codable, Equatable {
-    static let retirementDeferralLimit = 24_500.0
+    // Comes from the bundled tax table for the current year.
+    static var retirementDeferralLimit: Double {
+        LiveWageTaxEngine.retirementDeferralLimit
+    }
 
     var salaryAmount: Double
     var payFrequency: PayFrequency

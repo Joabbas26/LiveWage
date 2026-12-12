@@ -47,6 +47,7 @@
       "headOfHousehold": 200000
     }
   },
+  "retirementDeferralLimit": 24500,
   "locations": [
     {
       "id": "newYork",
