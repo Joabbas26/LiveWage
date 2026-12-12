@@ -253,7 +253,7 @@ struct LocationOption: RawRepresentable, CaseIterable, Codable, Identifiable, Eq
 }
 
 struct EarningsConfiguration: Codable, Equatable {
-    static let retirementDeferralLimit = 23_500.0
+    static let retirementDeferralLimit = 24_500.0
 
     var salaryAmount: Double
     var payFrequency: PayFrequency
