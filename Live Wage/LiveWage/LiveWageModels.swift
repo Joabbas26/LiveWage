@@ -15,6 +15,14 @@ enum LiveWageConstants {
     static let maxCurrencyFractionDigits = 2
 }
 
+enum LiveWageLinks {
+    // Served by GitHub Pages from the repository's docs/ folder.
+    static let privacyPolicy = URL(string: "https://joabbas26.github.io/LiveWage/privacy-policy")!
+    static let support = URL(string: "https://joabbas26.github.io/LiveWage/")!
+    // Apple's standard end user license agreement for App Store apps.
+    static let termsOfUse = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+}
+
 enum LiveWageAppearancePreference: String, CaseIterable, Codable, Identifiable {
     case system
     case dark

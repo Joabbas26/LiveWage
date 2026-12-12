@@ -91,8 +91,11 @@ struct LiveWagePayDetailsView: View {
             scheduleSection
 
             Label {
-                Text(store.taxCatalogSummary)
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(store.taxCatalogSummary)
+                    Text(store.estimateDisclaimer)
+                }
+                .fixedSize(horizontal: false, vertical: true)
             } icon: {
                 Image(systemName: "info.circle")
             }

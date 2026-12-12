@@ -314,11 +314,15 @@ struct LiveWageProfileView: View {
 
                 LiveWageDivider()
 
-                linkRow(title: "Privacy Policy", destination: URL(string: "https://example.com/privacy")!)
+                linkRow(title: "Privacy Policy", destination: LiveWageLinks.privacyPolicy)
 
                 LiveWageDivider()
 
-                linkRow(title: "Terms of Service", destination: URL(string: "https://example.com/terms")!)
+                linkRow(title: "Terms of Use", destination: LiveWageLinks.termsOfUse)
+
+                LiveWageDivider()
+
+                linkRow(title: "Help & support", destination: LiveWageLinks.support)
             }
             .padding(.horizontal, 16)
             .liveWageCard()
@@ -415,7 +419,7 @@ struct LiveWageProfileView: View {
     private func paragraphs(for topic: ProfileInfoTopic) -> [String] {
         switch topic {
         case .estimates:
-            return [store.taxCatalogSummary, store.assumptionsLabel, store.payrollAssumptionsLabel]
+            return [store.estimateDisclaimer, store.taxCatalogSummary, store.assumptionsLabel, store.payrollAssumptionsLabel]
         case .privacy:
             return [store.privacySummary, store.localStorageSummary]
         case .diagnostics:

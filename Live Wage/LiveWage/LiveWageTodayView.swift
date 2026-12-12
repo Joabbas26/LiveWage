@@ -246,7 +246,7 @@ struct LiveWageReadyView: View {
     }
 
     private var estimateFootnote: some View {
-        Text("Estimates use bundled \(String(LiveWageTaxEngine.taxYear)) tax rules and stay on this device.")
+        Text("Estimates only, not tax advice. Based on bundled \(String(LiveWageTaxEngine.taxYear)) tax rules; your data stays on this device.")
             .font(.liveWage(.footnote, weight: .medium))
             .foregroundStyle(LiveWageTheme.mutedText)
             .fixedSize(horizontal: false, vertical: true)

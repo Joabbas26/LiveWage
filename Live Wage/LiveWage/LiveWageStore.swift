@@ -283,6 +283,10 @@ final class LiveWageStore {
         return notes.joined(separator: " ")
     }
 
+    var estimateDisclaimer: String {
+        "Live Wage shows estimates for planning only. They aren't tax, legal or financial advice, and your actual paycheck can differ because of your withholding choices, benefits, local taxes and other deductions."
+    }
+
     var privacySummary: String {
         "Live Wage saves your name, pay setup, location, schedule, savings goal, appearance preference, and stats history only on this device in local app storage. No login, account sync, or background upload is enabled."
     }
