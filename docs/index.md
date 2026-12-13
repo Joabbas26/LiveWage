@@ -22,9 +22,17 @@ No. Live Wage shows estimates for planning only. They aren't tax, legal or finan
 
 ### Which locations are supported?
 
-Alaska, Arizona, California, Colorado, Florida, Georgia, Idaho, Illinois, Indiana, Iowa, Kentucky, Louisiana, Massachusetts, Michigan, Mississippi, Nevada, New Hampshire, New York City, North Carolina, Ohio, Pennsylvania, South Dakota, Tennessee, Texas, Utah, Virginia, Washington and Wyoming.
+All 50 states plus Washington, DC. New York has two options, for 52 locations in all:
 
-More locations are planned.
+Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York City, New York (outside New York City), North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin and Wyoming, plus Washington, DC.
+
+Estimates cover each state's income tax (if it has one), plus:
+
+- New York City's resident income tax.
+- Maryland county income tax, at the 3.20% rate most Maryland residents pay.
+- Oregon's statewide transit tax.
+
+Other city and county income taxes aren't included.
 
 ### Where is my data stored?
 
