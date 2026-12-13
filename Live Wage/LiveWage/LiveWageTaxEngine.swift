@@ -61,15 +61,16 @@ enum LiveWageTaxEngine {
         let medicareTax = (configuration.annualTaxableWagesForFICA * catalog.table.fica.medicareRate)
             + (max(configuration.annualTaxableWagesForFICA - medicareThreshold, 0) * catalog.table.fica.additionalMedicareRate)
 
+        let federal = FederalAmounts(taxableIncome: federalTaxableIncome, incomeTax: federalIncomeTax)
         let stateIncomeTax = incomeTax(
             using: locationProfile.stateRule,
             configuration: configuration,
-            federalTaxableIncome: federalTaxableIncome
+            federal: federal
         )
         let localIncomeTax = incomeTax(
             using: locationProfile.localRule,
             configuration: configuration,
-            federalTaxableIncome: federalTaxableIncome
+            federal: federal
         )
 
         let annualNet = max(
@@ -129,10 +130,15 @@ enum LiveWageTaxEngine {
         catalog.profile(for: location)
     }
 
+    private struct FederalAmounts {
+        let taxableIncome: Double
+        let incomeTax: Double
+    }
+
     private static func incomeTax(
         using rule: TaxRule?,
         configuration: EarningsConfiguration,
-        federalTaxableIncome: Double
+        federal: FederalAmounts
     ) -> Double {
         guard let rule else { return 0 }
 
@@ -143,35 +149,28 @@ enum LiveWageTaxEngine {
             let taxableIncome = taxableIncome(
                 using: rule,
                 configuration: configuration,
-                federalTaxableIncome: federalTaxableIncome
+                federal: federal
             )
             return taxableIncome * (rule.flatRate ?? 0)
         case .progressive:
-            return tax(
-                using: rule.brackets?[configuration.filingStatus] ?? [],
-                taxableIncome: taxableIncome(
-                    using: rule,
+            return scheduleTax(using: rule, configuration: configuration, federal: federal)
+        case .progressiveWithCredit:
+            let scheduleTax = scheduleTax(using: rule, configuration: configuration, federal: federal)
+            let personalCredit = phasedOut(
+                rule.personalCredits?[configuration.filingStatus] ?? 0,
+                by: rule.creditPhaseOut?[configuration.filingStatus],
+                income: taxableBaseAmount(
+                    for: rule.taxableBase,
                     configuration: configuration,
-                    federalTaxableIncome: federalTaxableIncome
+                    federalTaxableIncome: federal.taxableIncome
                 )
             )
-        case .progressiveWithCredit:
-            let taxableIncome = taxableIncome(
-                using: rule,
-                configuration: configuration,
-                federalTaxableIncome: federalTaxableIncome
-            )
-            let scheduleTax = tax(
-                using: rule.brackets?[configuration.filingStatus] ?? [],
-                taxableIncome: taxableIncome
-            )
-            let personalCredit = rule.personalCredits?[configuration.filingStatus] ?? 0
             return max(scheduleTax - personalCredit, 0)
         case .flatWithExemption:
             let compensation = taxableBaseAmount(
                 for: rule.taxableBase,
                 configuration: configuration,
-                federalTaxableIncome: federalTaxableIncome
+                federalTaxableIncome: federal.taxableIncome
             )
             let taxableIncome = max(
                 compensation - exemptionAllowance(
@@ -186,7 +185,7 @@ enum LiveWageTaxEngine {
             let taxableIncome = taxableIncome(
                 using: rule,
                 configuration: configuration,
-                federalTaxableIncome: federalTaxableIncome
+                federal: federal
             )
             let baseTax = taxableIncome * (rule.flatRate ?? 0)
             let surtax = max(taxableIncome - (rule.surtaxThreshold ?? 0), 0) * (rule.surtaxRate ?? 0)
@@ -195,23 +194,74 @@ enum LiveWageTaxEngine {
             return newYorkRecaptureTax(
                 using: rule,
                 configuration: configuration,
-                federalTaxableIncome: federalTaxableIncome
+                federalTaxableIncome: federal.taxableIncome
             )
         }
+    }
+
+    // Bracket tax plus any add-backs, before personal credits.
+    private static func scheduleTax(
+        using rule: TaxRule,
+        configuration: EarningsConfiguration,
+        federal: FederalAmounts
+    ) -> Double {
+        let filingStatus = configuration.filingStatus
+        let income = taxableBaseAmount(
+            for: rule.taxableBase,
+            configuration: configuration,
+            federalTaxableIncome: federal.taxableIncome
+        )
+        let bracketTax = tax(
+            using: rule.brackets?[filingStatus] ?? [],
+            taxableIncome: taxableIncome(using: rule, configuration: configuration, federal: federal)
+        )
+        let addBackTax = (rule.addBacks?[filingStatus] ?? []).reduce(0.0) { total, addBack in
+            total + min(max(income - addBack.startIncome, 0) * addBack.rate, addBack.maximum)
+        }
+        return bracketTax + addBackTax
     }
 
     private static func taxableIncome(
         using rule: TaxRule,
         configuration: EarningsConfiguration,
-        federalTaxableIncome: Double
+        federal: FederalAmounts
     ) -> Double {
+        let filingStatus = configuration.filingStatus
         let baseAmount = taxableBaseAmount(
             for: rule.taxableBase,
             configuration: configuration,
-            federalTaxableIncome: federalTaxableIncome
+            federalTaxableIncome: federal.taxableIncome
         )
-        let deduction = rule.standardDeductions?[configuration.filingStatus] ?? 0
-        return max(baseAmount - deduction, 0)
+        let deduction = phasedOut(
+            rule.standardDeductions?[filingStatus] ?? 0,
+            by: rule.deductionPhaseOut?[filingStatus],
+            income: baseAmount
+        )
+        let federalTaxSubtraction = federalTaxSubtraction(
+            using: rule.federalTaxSubtraction,
+            filingStatus: filingStatus,
+            federalIncomeTax: federal.incomeTax,
+            income: baseAmount
+        )
+        return max(baseAmount - deduction - federalTaxSubtraction, 0)
+    }
+
+    private static func phasedOut(_ amount: Double, by phaseOut: IncomePhaseOut?, income: Double) -> Double {
+        guard let phaseOut else { return amount }
+        let reduced = amount - (max(income - phaseOut.startIncome, 0) * phaseOut.reductionRate)
+        return min(max(reduced, phaseOut.minimum), amount)
+    }
+
+    private static func federalTaxSubtraction(
+        using rule: FederalTaxSubtraction?,
+        filingStatus: FilingStatus,
+        federalIncomeTax: Double,
+        income: Double
+    ) -> Double {
+        guard let rule else { return 0 }
+        guard let limit = rule.limits?[filingStatus] else { return federalIncomeTax }
+        let allowed = phasedOut(limit, by: rule.limitPhaseOut?[filingStatus], income: income)
+        return min(federalIncomeTax, allowed)
     }
 
     private static func taxableBaseAmount(

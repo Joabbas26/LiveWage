@@ -347,6 +347,48 @@
       }
     },
     {
+      "id": "alabama",
+      "displayName": "Alabama",
+      "shortName": "AL",
+      "stateCode": "AL",
+      "taxLabel": "AL resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Alabama resident income tax estimate. It includes Alabama's deduction for federal income tax but not local occupational taxes.",
+      "stateTaxTitle": "AL state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 4500,
+          "marriedJoint": 11500,
+          "headOfHousehold": 8200
+        },
+        "deductionPhaseOut": {
+          "single": { "startIncome": 23000, "reductionRate": 0.05, "minimum": 4000 },
+          "marriedJoint": { "startIncome": 23000, "reductionRate": 0.35, "minimum": 8000 },
+          "headOfHousehold": { "startIncome": 23000, "reductionRate": 0.27, "minimum": 5500 }
+        },
+        "federalTaxSubtraction": {},
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 500, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 500, "upperBound": 3000, "baseTax": 10, "marginalRate": 0.04 },
+            { "lowerBound": 3000, "upperBound": null, "baseTax": 110, "marginalRate": 0.05 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 1000, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 1000, "upperBound": 6000, "baseTax": 20, "marginalRate": 0.04 },
+            { "lowerBound": 6000, "upperBound": null, "baseTax": 220, "marginalRate": 0.05 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 500, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 500, "upperBound": 3000, "baseTax": 10, "marginalRate": 0.04 },
+            { "lowerBound": 3000, "upperBound": null, "baseTax": 110, "marginalRate": 0.05 }
+          ]
+        }
+      }
+    },
+    {
       "id": "alaska",
       "displayName": "Alaska",
       "shortName": "AK",
@@ -376,6 +418,190 @@
       }
     },
     {
+      "id": "arkansas",
+      "displayName": "Arkansas",
+      "shortName": "AR",
+      "stateCode": "AR",
+      "taxLabel": "AR resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Arkansas resident income tax estimate. Arkansas's lower-income tax tables aren't included.",
+      "stateTaxTitle": "AR state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressiveWithCredit",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 2470,
+          "marriedJoint": 4940,
+          "headOfHousehold": 2470
+        },
+        "personalCredits": {
+          "single": 29,
+          "marriedJoint": 58,
+          "headOfHousehold": 29
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 5600, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 5600, "upperBound": 11200, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 11200, "upperBound": 16000, "baseTax": 112, "marginalRate": 0.03 },
+            { "lowerBound": 16000, "upperBound": 26400, "baseTax": 256, "marginalRate": 0.034 },
+            { "lowerBound": 26400, "upperBound": null, "baseTax": 609.6, "marginalRate": 0.037 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 5600, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 5600, "upperBound": 11200, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 11200, "upperBound": 16000, "baseTax": 112, "marginalRate": 0.03 },
+            { "lowerBound": 16000, "upperBound": 26400, "baseTax": 256, "marginalRate": 0.034 },
+            { "lowerBound": 26400, "upperBound": null, "baseTax": 609.6, "marginalRate": 0.037 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 5600, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 5600, "upperBound": 11200, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 11200, "upperBound": 16000, "baseTax": 112, "marginalRate": 0.03 },
+            { "lowerBound": 16000, "upperBound": 26400, "baseTax": 256, "marginalRate": 0.034 },
+            { "lowerBound": 26400, "upperBound": null, "baseTax": 609.6, "marginalRate": 0.037 }
+          ]
+        },
+        "addBacks": {
+          "single": [
+            { "startIncome": 97170, "rate": 0.1, "maximum": 287.3 }
+          ],
+          "marriedJoint": [
+            { "startIncome": 99640, "rate": 0.1, "maximum": 287.3 }
+          ],
+          "headOfHousehold": [
+            { "startIncome": 97170, "rate": 0.1, "maximum": 287.3 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "connecticut",
+      "displayName": "Connecticut",
+      "shortName": "CT",
+      "stateCode": "CT",
+      "taxLabel": "CT resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Connecticut resident income tax estimate. Connecticut's personal tax credit for lower incomes isn't included.",
+      "stateTaxTitle": "CT state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 15000,
+          "marriedJoint": 24000,
+          "headOfHousehold": 19000
+        },
+        "deductionPhaseOut": {
+          "single": { "startIncome": 30000, "reductionRate": 1, "minimum": 0 },
+          "marriedJoint": { "startIncome": 48000, "reductionRate": 1, "minimum": 0 },
+          "headOfHousehold": { "startIncome": 38000, "reductionRate": 1, "minimum": 0 }
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 10000, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 10000, "upperBound": 50000, "baseTax": 200, "marginalRate": 0.045 },
+            { "lowerBound": 50000, "upperBound": 100000, "baseTax": 2000, "marginalRate": 0.055 },
+            { "lowerBound": 100000, "upperBound": 200000, "baseTax": 4750, "marginalRate": 0.06 },
+            { "lowerBound": 200000, "upperBound": 250000, "baseTax": 10750, "marginalRate": 0.065 },
+            { "lowerBound": 250000, "upperBound": 500000, "baseTax": 14000, "marginalRate": 0.069 },
+            { "lowerBound": 500000, "upperBound": null, "baseTax": 31250, "marginalRate": 0.0699 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 20000, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 20000, "upperBound": 100000, "baseTax": 400, "marginalRate": 0.045 },
+            { "lowerBound": 100000, "upperBound": 200000, "baseTax": 4000, "marginalRate": 0.055 },
+            { "lowerBound": 200000, "upperBound": 400000, "baseTax": 9500, "marginalRate": 0.06 },
+            { "lowerBound": 400000, "upperBound": 500000, "baseTax": 21500, "marginalRate": 0.065 },
+            { "lowerBound": 500000, "upperBound": 1000000, "baseTax": 28000, "marginalRate": 0.069 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 62500, "marginalRate": 0.0699 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 16000, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 16000, "upperBound": 80000, "baseTax": 320, "marginalRate": 0.045 },
+            { "lowerBound": 80000, "upperBound": 160000, "baseTax": 3200, "marginalRate": 0.055 },
+            { "lowerBound": 160000, "upperBound": 320000, "baseTax": 7600, "marginalRate": 0.06 },
+            { "lowerBound": 320000, "upperBound": 400000, "baseTax": 17200, "marginalRate": 0.065 },
+            { "lowerBound": 400000, "upperBound": 800000, "baseTax": 22400, "marginalRate": 0.069 },
+            { "lowerBound": 800000, "upperBound": null, "baseTax": 50000, "marginalRate": 0.0699 }
+          ]
+        },
+        "addBacks": {
+          "single": [
+            { "startIncome": 56500, "rate": 0.005, "maximum": 250 },
+            { "startIncome": 105000, "rate": 0.005, "maximum": 250 },
+            { "startIncome": 200000, "rate": 0.018, "maximum": 2700 },
+            { "startIncome": 500000, "rate": 0.01, "maximum": 450 }
+          ],
+          "marriedJoint": [
+            { "startIncome": 100500, "rate": 0.01, "maximum": 500 },
+            { "startIncome": 210000, "rate": 0.005, "maximum": 500 },
+            { "startIncome": 400000, "rate": 0.018, "maximum": 5400 },
+            { "startIncome": 1000000, "rate": 0.01, "maximum": 900 }
+          ],
+          "headOfHousehold": [
+            { "startIncome": 78500, "rate": 0.01, "maximum": 400 },
+            { "startIncome": 168000, "rate": 0.005, "maximum": 400 },
+            { "startIncome": 320000, "rate": 0.0175, "maximum": 4200 },
+            { "startIncome": 800000, "rate": 0.01, "maximum": 720 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "delaware",
+      "displayName": "Delaware",
+      "shortName": "DE",
+      "stateCode": "DE",
+      "taxLabel": "DE resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Delaware resident income tax estimate.",
+      "stateTaxTitle": "DE state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressiveWithCredit",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 3250,
+          "marriedJoint": 6500,
+          "headOfHousehold": 3250
+        },
+        "personalCredits": {
+          "single": 110,
+          "marriedJoint": 220,
+          "headOfHousehold": 110
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 2000, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 2000, "upperBound": 5000, "baseTax": 0, "marginalRate": 0.022 },
+            { "lowerBound": 5000, "upperBound": 10000, "baseTax": 66, "marginalRate": 0.039 },
+            { "lowerBound": 10000, "upperBound": 20000, "baseTax": 261, "marginalRate": 0.048 },
+            { "lowerBound": 20000, "upperBound": 25000, "baseTax": 741, "marginalRate": 0.052 },
+            { "lowerBound": 25000, "upperBound": 60000, "baseTax": 1001, "marginalRate": 0.0555 },
+            { "lowerBound": 60000, "upperBound": null, "baseTax": 2943.5, "marginalRate": 0.066 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 2000, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 2000, "upperBound": 5000, "baseTax": 0, "marginalRate": 0.022 },
+            { "lowerBound": 5000, "upperBound": 10000, "baseTax": 66, "marginalRate": 0.039 },
+            { "lowerBound": 10000, "upperBound": 20000, "baseTax": 261, "marginalRate": 0.048 },
+            { "lowerBound": 20000, "upperBound": 25000, "baseTax": 741, "marginalRate": 0.052 },
+            { "lowerBound": 25000, "upperBound": 60000, "baseTax": 1001, "marginalRate": 0.0555 },
+            { "lowerBound": 60000, "upperBound": null, "baseTax": 2943.5, "marginalRate": 0.066 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 2000, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 2000, "upperBound": 5000, "baseTax": 0, "marginalRate": 0.022 },
+            { "lowerBound": 5000, "upperBound": 10000, "baseTax": 66, "marginalRate": 0.039 },
+            { "lowerBound": 10000, "upperBound": 20000, "baseTax": 261, "marginalRate": 0.048 },
+            { "lowerBound": 20000, "upperBound": 25000, "baseTax": 741, "marginalRate": 0.052 },
+            { "lowerBound": 25000, "upperBound": 60000, "baseTax": 1001, "marginalRate": 0.0555 },
+            { "lowerBound": 60000, "upperBound": null, "baseTax": 2943.5, "marginalRate": 0.066 }
+          ]
+        }
+      }
+    },
+    {
       "id": "georgia",
       "displayName": "Georgia",
       "shortName": "GA",
@@ -388,6 +614,69 @@
         "strategy": "flat",
         "taxableBase": "federalTaxableIncome",
         "flatRate": 0.0499
+      }
+    },
+    {
+      "id": "hawaii",
+      "displayName": "Hawaii",
+      "shortName": "HI",
+      "stateCode": "HI",
+      "taxLabel": "HI resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Hawaii resident income tax estimate.",
+      "stateTaxTitle": "HI state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 9144,
+          "marriedJoint": 18288,
+          "headOfHousehold": 13144
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 9600, "baseTax": 0, "marginalRate": 0.014 },
+            { "lowerBound": 9600, "upperBound": 14400, "baseTax": 134.4, "marginalRate": 0.032 },
+            { "lowerBound": 14400, "upperBound": 19200, "baseTax": 288, "marginalRate": 0.055 },
+            { "lowerBound": 19200, "upperBound": 24000, "baseTax": 552, "marginalRate": 0.064 },
+            { "lowerBound": 24000, "upperBound": 36000, "baseTax": 859.2, "marginalRate": 0.068 },
+            { "lowerBound": 36000, "upperBound": 48000, "baseTax": 1675.2, "marginalRate": 0.072 },
+            { "lowerBound": 48000, "upperBound": 125000, "baseTax": 2539.2, "marginalRate": 0.076 },
+            { "lowerBound": 125000, "upperBound": 175000, "baseTax": 8391.2, "marginalRate": 0.079 },
+            { "lowerBound": 175000, "upperBound": 225000, "baseTax": 12341.2, "marginalRate": 0.0825 },
+            { "lowerBound": 225000, "upperBound": 275000, "baseTax": 16466.2, "marginalRate": 0.09 },
+            { "lowerBound": 275000, "upperBound": 325000, "baseTax": 20966.2, "marginalRate": 0.1 },
+            { "lowerBound": 325000, "upperBound": null, "baseTax": 25966.2, "marginalRate": 0.11 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 19200, "baseTax": 0, "marginalRate": 0.014 },
+            { "lowerBound": 19200, "upperBound": 28800, "baseTax": 268.8, "marginalRate": 0.032 },
+            { "lowerBound": 28800, "upperBound": 38400, "baseTax": 576, "marginalRate": 0.055 },
+            { "lowerBound": 38400, "upperBound": 48000, "baseTax": 1104, "marginalRate": 0.064 },
+            { "lowerBound": 48000, "upperBound": 72000, "baseTax": 1718.4, "marginalRate": 0.068 },
+            { "lowerBound": 72000, "upperBound": 96000, "baseTax": 3350.4, "marginalRate": 0.072 },
+            { "lowerBound": 96000, "upperBound": 250000, "baseTax": 5078.4, "marginalRate": 0.076 },
+            { "lowerBound": 250000, "upperBound": 350000, "baseTax": 16782.4, "marginalRate": 0.079 },
+            { "lowerBound": 350000, "upperBound": 450000, "baseTax": 24682.4, "marginalRate": 0.0825 },
+            { "lowerBound": 450000, "upperBound": 550000, "baseTax": 32932.4, "marginalRate": 0.09 },
+            { "lowerBound": 550000, "upperBound": 650000, "baseTax": 41932.4, "marginalRate": 0.1 },
+            { "lowerBound": 650000, "upperBound": null, "baseTax": 51932.4, "marginalRate": 0.11 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 14400, "baseTax": 0, "marginalRate": 0.014 },
+            { "lowerBound": 14400, "upperBound": 21600, "baseTax": 201.6, "marginalRate": 0.032 },
+            { "lowerBound": 21600, "upperBound": 28800, "baseTax": 432, "marginalRate": 0.055 },
+            { "lowerBound": 28800, "upperBound": 36000, "baseTax": 828, "marginalRate": 0.064 },
+            { "lowerBound": 36000, "upperBound": 54000, "baseTax": 1288.8, "marginalRate": 0.068 },
+            { "lowerBound": 54000, "upperBound": 72000, "baseTax": 2512.8, "marginalRate": 0.072 },
+            { "lowerBound": 72000, "upperBound": 187500, "baseTax": 3808.8, "marginalRate": 0.076 },
+            { "lowerBound": 187500, "upperBound": 262500, "baseTax": 12586.8, "marginalRate": 0.079 },
+            { "lowerBound": 262500, "upperBound": 337500, "baseTax": 18511.8, "marginalRate": 0.0825 },
+            { "lowerBound": 337500, "upperBound": 412500, "baseTax": 24699.3, "marginalRate": 0.09 },
+            { "lowerBound": 412500, "upperBound": 487500, "baseTax": 31449.3, "marginalRate": 0.1 },
+            { "lowerBound": 487500, "upperBound": null, "baseTax": 38949.3, "marginalRate": 0.11 }
+          ]
+        }
       }
     },
     {
@@ -449,6 +738,39 @@
       }
     },
     {
+      "id": "kansas",
+      "displayName": "Kansas",
+      "shortName": "KS",
+      "stateCode": "KS",
+      "taxLabel": "KS resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Kansas resident income tax estimate.",
+      "stateTaxTitle": "KS state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 12765,
+          "marriedJoint": 26560,
+          "headOfHousehold": 15340
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 23000, "baseTax": 0, "marginalRate": 0.052 },
+            { "lowerBound": 23000, "upperBound": null, "baseTax": 1196, "marginalRate": 0.0558 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 46000, "baseTax": 0, "marginalRate": 0.052 },
+            { "lowerBound": 46000, "upperBound": null, "baseTax": 2392, "marginalRate": 0.0558 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 23000, "baseTax": 0, "marginalRate": 0.052 },
+            { "lowerBound": 23000, "upperBound": null, "baseTax": 1196, "marginalRate": 0.0558 }
+          ]
+        }
+      }
+    },
+    {
       "id": "kentucky",
       "displayName": "Kentucky",
       "shortName": "KY",
@@ -479,6 +801,127 @@
       }
     },
     {
+      "id": "maine",
+      "displayName": "Maine",
+      "shortName": "ME",
+      "stateCode": "ME",
+      "taxLabel": "ME resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Maine resident income tax estimate.",
+      "stateTaxTitle": "ME state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 21000,
+          "marriedJoint": 42000,
+          "headOfHousehold": 28850
+        },
+        "deductionPhaseOut": {
+          "single": { "startIncome": 102250, "reductionRate": 0.209333, "minimum": 5300 },
+          "marriedJoint": { "startIncome": 204550, "reductionRate": 0.209333, "minimum": 10600 },
+          "headOfHousehold": { "startIncome": 153400, "reductionRate": 0.209333, "minimum": 5300 }
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 27400, "baseTax": 0, "marginalRate": 0.058 },
+            { "lowerBound": 27400, "upperBound": 64850, "baseTax": 1589.2, "marginalRate": 0.0675 },
+            { "lowerBound": 64850, "upperBound": 1000000, "baseTax": 4117.07, "marginalRate": 0.0715 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 70980.3, "marginalRate": 0.0915 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 54850, "baseTax": 0, "marginalRate": 0.058 },
+            { "lowerBound": 54850, "upperBound": 129750, "baseTax": 3181.3, "marginalRate": 0.0675 },
+            { "lowerBound": 129750, "upperBound": 1500000, "baseTax": 8237.05, "marginalRate": 0.0715 },
+            { "lowerBound": 1500000, "upperBound": null, "baseTax": 106209.92, "marginalRate": 0.0915 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 41100, "baseTax": 0, "marginalRate": 0.058 },
+            { "lowerBound": 41100, "upperBound": 97300, "baseTax": 2383.8, "marginalRate": 0.0675 },
+            { "lowerBound": 97300, "upperBound": 1500000, "baseTax": 6177.3, "marginalRate": 0.0715 },
+            { "lowerBound": 1500000, "upperBound": null, "baseTax": 106470.35, "marginalRate": 0.0915 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "maryland",
+      "displayName": "Maryland",
+      "shortName": "MD",
+      "stateCode": "MD",
+      "taxLabel": "MD state + county resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, Maryland state, and county income tax rules. County tax uses 3.20%, the rate in Baltimore City and most large counties; a few counties charge 2.25% to 3.30%.",
+      "stateTaxTitle": "MD state income tax",
+      "localTaxTitle": "MD county income tax",
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 6550,
+          "marriedJoint": 13100,
+          "headOfHousehold": 9900
+        },
+        "deductionPhaseOut": {
+          "single": { "startIncome": 100000, "reductionRate": 0.064, "minimum": 3350 },
+          "marriedJoint": { "startIncome": 150000, "reductionRate": 0.128, "minimum": 6700 },
+          "headOfHousehold": { "startIncome": 150000, "reductionRate": 0.064, "minimum": 6700 }
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 1000, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 1000, "upperBound": 2000, "baseTax": 20, "marginalRate": 0.03 },
+            { "lowerBound": 2000, "upperBound": 3000, "baseTax": 50, "marginalRate": 0.04 },
+            { "lowerBound": 3000, "upperBound": 100000, "baseTax": 90, "marginalRate": 0.0475 },
+            { "lowerBound": 100000, "upperBound": 125000, "baseTax": 4697.5, "marginalRate": 0.05 },
+            { "lowerBound": 125000, "upperBound": 150000, "baseTax": 5947.5, "marginalRate": 0.0525 },
+            { "lowerBound": 150000, "upperBound": 250000, "baseTax": 7260, "marginalRate": 0.055 },
+            { "lowerBound": 250000, "upperBound": 500000, "baseTax": 12760, "marginalRate": 0.0575 },
+            { "lowerBound": 500000, "upperBound": 1000000, "baseTax": 27135, "marginalRate": 0.0625 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 58385, "marginalRate": 0.065 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 1000, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 1000, "upperBound": 2000, "baseTax": 20, "marginalRate": 0.03 },
+            { "lowerBound": 2000, "upperBound": 3000, "baseTax": 50, "marginalRate": 0.04 },
+            { "lowerBound": 3000, "upperBound": 150000, "baseTax": 90, "marginalRate": 0.0475 },
+            { "lowerBound": 150000, "upperBound": 175000, "baseTax": 7072.5, "marginalRate": 0.05 },
+            { "lowerBound": 175000, "upperBound": 225000, "baseTax": 8322.5, "marginalRate": 0.0525 },
+            { "lowerBound": 225000, "upperBound": 300000, "baseTax": 10947.5, "marginalRate": 0.055 },
+            { "lowerBound": 300000, "upperBound": 600000, "baseTax": 15072.5, "marginalRate": 0.0575 },
+            { "lowerBound": 600000, "upperBound": 1200000, "baseTax": 32322.5, "marginalRate": 0.0625 },
+            { "lowerBound": 1200000, "upperBound": null, "baseTax": 69822.5, "marginalRate": 0.065 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 1000, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 1000, "upperBound": 2000, "baseTax": 20, "marginalRate": 0.03 },
+            { "lowerBound": 2000, "upperBound": 3000, "baseTax": 50, "marginalRate": 0.04 },
+            { "lowerBound": 3000, "upperBound": 150000, "baseTax": 90, "marginalRate": 0.0475 },
+            { "lowerBound": 150000, "upperBound": 175000, "baseTax": 7072.5, "marginalRate": 0.05 },
+            { "lowerBound": 175000, "upperBound": 225000, "baseTax": 8322.5, "marginalRate": 0.0525 },
+            { "lowerBound": 225000, "upperBound": 300000, "baseTax": 10947.5, "marginalRate": 0.055 },
+            { "lowerBound": 300000, "upperBound": 600000, "baseTax": 15072.5, "marginalRate": 0.0575 },
+            { "lowerBound": 600000, "upperBound": 1200000, "baseTax": 32322.5, "marginalRate": 0.0625 },
+            { "lowerBound": 1200000, "upperBound": null, "baseTax": 69822.5, "marginalRate": 0.065 }
+          ]
+        }
+      },
+      "localRule": {
+        "strategy": "flat",
+        "taxableBase": "taxableCompensation",
+        "flatRate": 0.032,
+        "standardDeductions": {
+          "single": 6550,
+          "marriedJoint": 13100,
+          "headOfHousehold": 9900
+        },
+        "deductionPhaseOut": {
+          "single": { "startIncome": 100000, "reductionRate": 0.064, "minimum": 3350 },
+          "marriedJoint": { "startIncome": 150000, "reductionRate": 0.128, "minimum": 6700 },
+          "headOfHousehold": { "startIncome": 150000, "reductionRate": 0.064, "minimum": 6700 }
+        }
+      }
+    },
+    {
       "id": "michigan",
       "displayName": "Michigan",
       "shortName": "MI",
@@ -491,6 +934,45 @@
         "strategy": "flat",
         "taxableBase": "federalTaxableIncome",
         "flatRate": 0.0425
+      }
+    },
+    {
+      "id": "minnesota",
+      "displayName": "Minnesota",
+      "shortName": "MN",
+      "stateCode": "MN",
+      "taxLabel": "MN resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Minnesota resident income tax estimate.",
+      "stateTaxTitle": "MN state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 15300,
+          "marriedJoint": 30600,
+          "headOfHousehold": 23000
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 33310, "baseTax": 0, "marginalRate": 0.0535 },
+            { "lowerBound": 33310, "upperBound": 109430, "baseTax": 1782.09, "marginalRate": 0.068 },
+            { "lowerBound": 109430, "upperBound": 203150, "baseTax": 6958.25, "marginalRate": 0.0785 },
+            { "lowerBound": 203150, "upperBound": null, "baseTax": 14315.27, "marginalRate": 0.0985 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 48700, "baseTax": 0, "marginalRate": 0.0535 },
+            { "lowerBound": 48700, "upperBound": 193480, "baseTax": 2605.45, "marginalRate": 0.068 },
+            { "lowerBound": 193480, "upperBound": 337930, "baseTax": 12450.49, "marginalRate": 0.0785 },
+            { "lowerBound": 337930, "upperBound": null, "baseTax": 23789.82, "marginalRate": 0.0985 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 41010, "baseTax": 0, "marginalRate": 0.0535 },
+            { "lowerBound": 41010, "upperBound": 164800, "baseTax": 2194.03, "marginalRate": 0.068 },
+            { "lowerBound": 164800, "upperBound": 270060, "baseTax": 10611.76, "marginalRate": 0.0785 },
+            { "lowerBound": 270060, "upperBound": null, "baseTax": 18874.67, "marginalRate": 0.0985 }
+          ]
+        }
       }
     },
     {
@@ -517,6 +999,121 @@
           "headOfHousehold": [
             { "lowerBound": 0, "upperBound": 10000, "baseTax": 0, "marginalRate": 0.0 },
             { "lowerBound": 10000, "upperBound": null, "baseTax": 0, "marginalRate": 0.04 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "missouri",
+      "displayName": "Missouri",
+      "shortName": "MO",
+      "stateCode": "MO",
+      "taxLabel": "MO resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Missouri resident income tax estimate. Missouri's partial deduction for federal income tax isn't included.",
+      "stateTaxTitle": "MO state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "federalTaxableIncome",
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 1348, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 1348, "upperBound": 2696, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 2696, "upperBound": 4044, "baseTax": 26.96, "marginalRate": 0.025 },
+            { "lowerBound": 4044, "upperBound": 5392, "baseTax": 60.66, "marginalRate": 0.03 },
+            { "lowerBound": 5392, "upperBound": 6740, "baseTax": 101.1, "marginalRate": 0.035 },
+            { "lowerBound": 6740, "upperBound": 8088, "baseTax": 148.28, "marginalRate": 0.04 },
+            { "lowerBound": 8088, "upperBound": 9436, "baseTax": 202.2, "marginalRate": 0.045 },
+            { "lowerBound": 9436, "upperBound": null, "baseTax": 262.86, "marginalRate": 0.047 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 1348, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 1348, "upperBound": 2696, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 2696, "upperBound": 4044, "baseTax": 26.96, "marginalRate": 0.025 },
+            { "lowerBound": 4044, "upperBound": 5392, "baseTax": 60.66, "marginalRate": 0.03 },
+            { "lowerBound": 5392, "upperBound": 6740, "baseTax": 101.1, "marginalRate": 0.035 },
+            { "lowerBound": 6740, "upperBound": 8088, "baseTax": 148.28, "marginalRate": 0.04 },
+            { "lowerBound": 8088, "upperBound": 9436, "baseTax": 202.2, "marginalRate": 0.045 },
+            { "lowerBound": 9436, "upperBound": null, "baseTax": 262.86, "marginalRate": 0.047 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 1348, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 1348, "upperBound": 2696, "baseTax": 0, "marginalRate": 0.02 },
+            { "lowerBound": 2696, "upperBound": 4044, "baseTax": 26.96, "marginalRate": 0.025 },
+            { "lowerBound": 4044, "upperBound": 5392, "baseTax": 60.66, "marginalRate": 0.03 },
+            { "lowerBound": 5392, "upperBound": 6740, "baseTax": 101.1, "marginalRate": 0.035 },
+            { "lowerBound": 6740, "upperBound": 8088, "baseTax": 148.28, "marginalRate": 0.04 },
+            { "lowerBound": 8088, "upperBound": 9436, "baseTax": 202.2, "marginalRate": 0.045 },
+            { "lowerBound": 9436, "upperBound": null, "baseTax": 262.86, "marginalRate": 0.047 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "montana",
+      "displayName": "Montana",
+      "shortName": "MT",
+      "stateCode": "MT",
+      "taxLabel": "MT resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Montana resident income tax estimate.",
+      "stateTaxTitle": "MT state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "federalTaxableIncome",
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 47500, "baseTax": 0, "marginalRate": 0.047 },
+            { "lowerBound": 47500, "upperBound": null, "baseTax": 2232.5, "marginalRate": 0.0565 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 95000, "baseTax": 0, "marginalRate": 0.047 },
+            { "lowerBound": 95000, "upperBound": null, "baseTax": 4465, "marginalRate": 0.0565 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 71250, "baseTax": 0, "marginalRate": 0.047 },
+            { "lowerBound": 71250, "upperBound": null, "baseTax": 3348.75, "marginalRate": 0.0565 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nebraska",
+      "displayName": "Nebraska",
+      "shortName": "NE",
+      "stateCode": "NE",
+      "taxLabel": "NE resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Nebraska resident income tax estimate.",
+      "stateTaxTitle": "NE state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressiveWithCredit",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 8850,
+          "marriedJoint": 17700,
+          "headOfHousehold": 12950
+        },
+        "personalCredits": {
+          "single": 176,
+          "marriedJoint": 352,
+          "headOfHousehold": 176
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 4130, "baseTax": 0, "marginalRate": 0.0246 },
+            { "lowerBound": 4130, "upperBound": 24760, "baseTax": 101.6, "marginalRate": 0.0351 },
+            { "lowerBound": 24760, "upperBound": null, "baseTax": 825.71, "marginalRate": 0.0455 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 8250, "baseTax": 0, "marginalRate": 0.0246 },
+            { "lowerBound": 8250, "upperBound": 49530, "baseTax": 202.95, "marginalRate": 0.0351 },
+            { "lowerBound": 49530, "upperBound": null, "baseTax": 1651.88, "marginalRate": 0.0455 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 7700, "baseTax": 0, "marginalRate": 0.0246 },
+            { "lowerBound": 7700, "upperBound": 39620, "baseTax": 189.42, "marginalRate": 0.0351 },
+            { "lowerBound": 39620, "upperBound": null, "baseTax": 1309.81, "marginalRate": 0.0455 }
           ]
         }
       }
@@ -550,6 +1147,191 @@
       }
     },
     {
+      "id": "newJersey",
+      "displayName": "New Jersey",
+      "shortName": "NJ",
+      "stateCode": "NJ",
+      "taxLabel": "NJ resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple New Jersey resident income tax estimate.",
+      "stateTaxTitle": "NJ state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 1000,
+          "marriedJoint": 2000,
+          "headOfHousehold": 1000
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 20000, "baseTax": 0, "marginalRate": 0.014 },
+            { "lowerBound": 20000, "upperBound": 35000, "baseTax": 280, "marginalRate": 0.0175 },
+            { "lowerBound": 35000, "upperBound": 40000, "baseTax": 542.5, "marginalRate": 0.035 },
+            { "lowerBound": 40000, "upperBound": 75000, "baseTax": 717.5, "marginalRate": 0.05525 },
+            { "lowerBound": 75000, "upperBound": 500000, "baseTax": 2651.25, "marginalRate": 0.0637 },
+            { "lowerBound": 500000, "upperBound": 1000000, "baseTax": 29723.75, "marginalRate": 0.0897 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 74573.75, "marginalRate": 0.1075 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 20000, "baseTax": 0, "marginalRate": 0.014 },
+            { "lowerBound": 20000, "upperBound": 50000, "baseTax": 280, "marginalRate": 0.0175 },
+            { "lowerBound": 50000, "upperBound": 70000, "baseTax": 805, "marginalRate": 0.0245 },
+            { "lowerBound": 70000, "upperBound": 80000, "baseTax": 1295, "marginalRate": 0.035 },
+            { "lowerBound": 80000, "upperBound": 150000, "baseTax": 1645, "marginalRate": 0.05525 },
+            { "lowerBound": 150000, "upperBound": 500000, "baseTax": 5512.5, "marginalRate": 0.0637 },
+            { "lowerBound": 500000, "upperBound": 1000000, "baseTax": 27807.5, "marginalRate": 0.0897 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 72657.5, "marginalRate": 0.1075 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 20000, "baseTax": 0, "marginalRate": 0.014 },
+            { "lowerBound": 20000, "upperBound": 50000, "baseTax": 280, "marginalRate": 0.0175 },
+            { "lowerBound": 50000, "upperBound": 70000, "baseTax": 805, "marginalRate": 0.0245 },
+            { "lowerBound": 70000, "upperBound": 80000, "baseTax": 1295, "marginalRate": 0.035 },
+            { "lowerBound": 80000, "upperBound": 150000, "baseTax": 1645, "marginalRate": 0.05525 },
+            { "lowerBound": 150000, "upperBound": 500000, "baseTax": 5512.5, "marginalRate": 0.0637 },
+            { "lowerBound": 500000, "upperBound": 1000000, "baseTax": 27807.5, "marginalRate": 0.0897 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 72657.5, "marginalRate": 0.1075 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "newMexico",
+      "displayName": "New Mexico",
+      "shortName": "NM",
+      "stateCode": "NM",
+      "taxLabel": "NM resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple New Mexico resident income tax estimate.",
+      "stateTaxTitle": "NM state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "federalTaxableIncome",
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 5500, "baseTax": 0, "marginalRate": 0.015 },
+            { "lowerBound": 5500, "upperBound": 16500, "baseTax": 82.5, "marginalRate": 0.032 },
+            { "lowerBound": 16500, "upperBound": 33500, "baseTax": 434.5, "marginalRate": 0.043 },
+            { "lowerBound": 33500, "upperBound": 66500, "baseTax": 1165.5, "marginalRate": 0.047 },
+            { "lowerBound": 66500, "upperBound": 210000, "baseTax": 2716.5, "marginalRate": 0.049 },
+            { "lowerBound": 210000, "upperBound": null, "baseTax": 9748, "marginalRate": 0.059 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 8000, "baseTax": 0, "marginalRate": 0.015 },
+            { "lowerBound": 8000, "upperBound": 25000, "baseTax": 120, "marginalRate": 0.032 },
+            { "lowerBound": 25000, "upperBound": 50000, "baseTax": 664, "marginalRate": 0.043 },
+            { "lowerBound": 50000, "upperBound": 100000, "baseTax": 1739, "marginalRate": 0.047 },
+            { "lowerBound": 100000, "upperBound": 315000, "baseTax": 4089, "marginalRate": 0.049 },
+            { "lowerBound": 315000, "upperBound": null, "baseTax": 14624, "marginalRate": 0.059 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 8000, "baseTax": 0, "marginalRate": 0.015 },
+            { "lowerBound": 8000, "upperBound": 25000, "baseTax": 120, "marginalRate": 0.032 },
+            { "lowerBound": 25000, "upperBound": 50000, "baseTax": 664, "marginalRate": 0.043 },
+            { "lowerBound": 50000, "upperBound": 100000, "baseTax": 1739, "marginalRate": 0.047 },
+            { "lowerBound": 100000, "upperBound": 315000, "baseTax": 4089, "marginalRate": 0.049 },
+            { "lowerBound": 315000, "upperBound": null, "baseTax": 14624, "marginalRate": 0.059 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "newYorkState",
+      "displayName": "New York (outside NYC)",
+      "shortName": "NY",
+      "stateCode": "NY",
+      "taxLabel": "NY state resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and New York State resident tax rules, without New York City or Yonkers tax.",
+      "stateTaxTitle": "NY state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "newYorkRecapture",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 8000,
+          "marriedJoint": 16050,
+          "headOfHousehold": 11200
+        },
+        "highIncomeFlatThreshold": 25000000,
+        "highIncomeFlatRate": 0.109,
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 8500, "baseTax": 0, "marginalRate": 0.039 },
+            { "lowerBound": 8500, "upperBound": 11700, "baseTax": 332, "marginalRate": 0.044 },
+            { "lowerBound": 11700, "upperBound": 13900, "baseTax": 473, "marginalRate": 0.0515 },
+            { "lowerBound": 13900, "upperBound": 80650, "baseTax": 586, "marginalRate": 0.054 },
+            { "lowerBound": 80650, "upperBound": 215400, "baseTax": 4191, "marginalRate": 0.059 },
+            { "lowerBound": 215400, "upperBound": 1077550, "baseTax": 12141, "marginalRate": 0.0685 },
+            { "lowerBound": 1077550, "upperBound": 5000000, "baseTax": 71198, "marginalRate": 0.0965 },
+            { "lowerBound": 5000000, "upperBound": 25000000, "baseTax": 449714, "marginalRate": 0.103 },
+            { "lowerBound": 25000000, "upperBound": null, "baseTax": 2509714, "marginalRate": 0.109 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 17150, "baseTax": 0, "marginalRate": 0.039 },
+            { "lowerBound": 17150, "upperBound": 23600, "baseTax": 669, "marginalRate": 0.044 },
+            { "lowerBound": 23600, "upperBound": 27900, "baseTax": 953, "marginalRate": 0.0515 },
+            { "lowerBound": 27900, "upperBound": 161550, "baseTax": 1174, "marginalRate": 0.054 },
+            { "lowerBound": 161550, "upperBound": 323200, "baseTax": 8391, "marginalRate": 0.059 },
+            { "lowerBound": 323200, "upperBound": 2155350, "baseTax": 17928, "marginalRate": 0.0685 },
+            { "lowerBound": 2155350, "upperBound": 5000000, "baseTax": 143430, "marginalRate": 0.0965 },
+            { "lowerBound": 5000000, "upperBound": 25000000, "baseTax": 417939, "marginalRate": 0.103 },
+            { "lowerBound": 25000000, "upperBound": null, "baseTax": 2477939, "marginalRate": 0.109 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 12800, "baseTax": 0, "marginalRate": 0.039 },
+            { "lowerBound": 12800, "upperBound": 17650, "baseTax": 499, "marginalRate": 0.044 },
+            { "lowerBound": 17650, "upperBound": 20900, "baseTax": 712, "marginalRate": 0.0515 },
+            { "lowerBound": 20900, "upperBound": 107650, "baseTax": 879, "marginalRate": 0.054 },
+            { "lowerBound": 107650, "upperBound": 269300, "baseTax": 5564, "marginalRate": 0.059 },
+            { "lowerBound": 269300, "upperBound": 1616450, "baseTax": 15101, "marginalRate": 0.0685 },
+            { "lowerBound": 1616450, "upperBound": 5000000, "baseTax": 107381, "marginalRate": 0.0965 },
+            { "lowerBound": 5000000, "upperBound": 25000000, "baseTax": 433894, "marginalRate": 0.103 },
+            { "lowerBound": 25000000, "upperBound": null, "baseTax": 2493894, "marginalRate": 0.109 }
+          ]
+        },
+        "recapture": {
+          "single": {
+            "blendStartAGI": 107650,
+            "blendWidth": 50000,
+            "blendUpperTaxableIncome": 215400,
+            "blendFlatRate": 0.059,
+            "rampWidth": 50000,
+            "bands": [
+              { "taxableIncomeUpperBound": 1077550, "lowerBound": 215400, "baseAmount": 567, "incrementalBenefit": 2047 },
+              { "taxableIncomeUpperBound": 5000000, "lowerBound": 1077550, "baseAmount": 2614, "incrementalBenefit": 30172 },
+              { "taxableIncomeUpperBound": null, "lowerBound": 5000000, "baseAmount": 32786, "incrementalBenefit": 32500 }
+            ]
+          },
+          "marriedJoint": {
+            "blendStartAGI": 107650,
+            "blendWidth": 50000,
+            "blendUpperTaxableIncome": 161550,
+            "blendFlatRate": 0.054,
+            "rampWidth": 50000,
+            "bands": [
+              { "taxableIncomeUpperBound": 323200, "lowerBound": 161550, "baseAmount": 333, "incrementalBenefit": 807 },
+              { "taxableIncomeUpperBound": 2155350, "lowerBound": 323200, "baseAmount": 1140, "incrementalBenefit": 3071 },
+              { "taxableIncomeUpperBound": 5000000, "lowerBound": 2155350, "baseAmount": 4211, "incrementalBenefit": 60350 },
+              { "taxableIncomeUpperBound": null, "lowerBound": 5000000, "baseAmount": 64561, "incrementalBenefit": 32500 }
+            ]
+          },
+          "headOfHousehold": {
+            "blendStartAGI": 107650,
+            "blendWidth": 50000,
+            "blendUpperTaxableIncome": 269300,
+            "blendFlatRate": 0.059,
+            "rampWidth": 50000,
+            "bands": [
+              { "taxableIncomeUpperBound": 1616450, "lowerBound": 269300, "baseAmount": 787, "incrementalBenefit": 2559 },
+              { "taxableIncomeUpperBound": 5000000, "lowerBound": 1616450, "baseAmount": 3346, "incrementalBenefit": 45260 },
+              { "taxableIncomeUpperBound": null, "lowerBound": 5000000, "baseAmount": 48606, "incrementalBenefit": 32500 }
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "northCarolina",
       "displayName": "North Carolina",
       "shortName": "NC",
@@ -562,6 +1344,37 @@
         "strategy": "flat",
         "taxableBase": "federalTaxableIncome",
         "flatRate": 0.0399
+      }
+    },
+    {
+      "id": "northDakota",
+      "displayName": "North Dakota",
+      "shortName": "ND",
+      "stateCode": "ND",
+      "taxLabel": "ND resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple North Dakota resident income tax estimate.",
+      "stateTaxTitle": "ND state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "federalTaxableIncome",
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 49575, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 49575, "upperBound": 250400, "baseTax": 0, "marginalRate": 0.0195 },
+            { "lowerBound": 250400, "upperBound": null, "baseTax": 3916.09, "marginalRate": 0.025 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 82800, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 82800, "upperBound": 304850, "baseTax": 0, "marginalRate": 0.0195 },
+            { "lowerBound": 304850, "upperBound": null, "baseTax": 4329.98, "marginalRate": 0.025 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 66400, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 66400, "upperBound": 277600, "baseTax": 0, "marginalRate": 0.0195 },
+            { "lowerBound": 277600, "upperBound": null, "baseTax": 4118.4, "marginalRate": 0.025 }
+          ]
+        }
       }
     },
     {
@@ -588,6 +1401,190 @@
           "headOfHousehold": [
             { "lowerBound": 0, "upperBound": 26050, "baseTax": 0, "marginalRate": 0.0 },
             { "lowerBound": 26050, "upperBound": null, "baseTax": 332, "marginalRate": 0.0275 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "oklahoma",
+      "displayName": "Oklahoma",
+      "shortName": "OK",
+      "stateCode": "OK",
+      "taxLabel": "OK resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Oklahoma resident income tax estimate.",
+      "stateTaxTitle": "OK state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 7350,
+          "marriedJoint": 14700,
+          "headOfHousehold": 10350
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 3750, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 3750, "upperBound": 4900, "baseTax": 0, "marginalRate": 0.025 },
+            { "lowerBound": 4900, "upperBound": 7200, "baseTax": 28.75, "marginalRate": 0.035 },
+            { "lowerBound": 7200, "upperBound": null, "baseTax": 109.25, "marginalRate": 0.045 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 7500, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 7500, "upperBound": 9800, "baseTax": 0, "marginalRate": 0.025 },
+            { "lowerBound": 9800, "upperBound": 14400, "baseTax": 57.5, "marginalRate": 0.035 },
+            { "lowerBound": 14400, "upperBound": null, "baseTax": 218.5, "marginalRate": 0.045 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 7500, "baseTax": 0, "marginalRate": 0.0 },
+            { "lowerBound": 7500, "upperBound": 9800, "baseTax": 0, "marginalRate": 0.025 },
+            { "lowerBound": 9800, "upperBound": 14400, "baseTax": 57.5, "marginalRate": 0.035 },
+            { "lowerBound": 14400, "upperBound": null, "baseTax": 218.5, "marginalRate": 0.045 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "oregon",
+      "displayName": "Oregon",
+      "shortName": "OR",
+      "stateCode": "OR",
+      "taxLabel": "OR income + transit tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, Oregon income tax, and statewide transit tax rules. Portland-area Metro and Multnomah County taxes aren't included.",
+      "stateTaxTitle": "OR state income tax",
+      "localTaxTitle": "OR statewide transit tax",
+      "stateRule": {
+        "strategy": "progressiveWithCredit",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 2910,
+          "marriedJoint": 5820,
+          "headOfHousehold": 4685
+        },
+        "federalTaxSubtraction": {
+          "limits": {
+            "single": 8750,
+            "marriedJoint": 8750,
+            "headOfHousehold": 8750
+          },
+          "limitPhaseOut": {
+            "single": { "startIncome": 125000, "reductionRate": 0.4375, "minimum": 0 },
+            "marriedJoint": { "startIncome": 250000, "reductionRate": 0.21875, "minimum": 0 },
+            "headOfHousehold": { "startIncome": 125000, "reductionRate": 0.4375, "minimum": 0 }
+          }
+        },
+        "personalCredits": {
+          "single": 263,
+          "marriedJoint": 526,
+          "headOfHousehold": 263
+        },
+        "creditPhaseOut": {
+          "single": { "startIncome": 100000, "reductionRate": 1, "minimum": 0 },
+          "marriedJoint": { "startIncome": 200000, "reductionRate": 1, "minimum": 0 },
+          "headOfHousehold": { "startIncome": 200000, "reductionRate": 1, "minimum": 0 }
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 4550, "baseTax": 0, "marginalRate": 0.0475 },
+            { "lowerBound": 4550, "upperBound": 11400, "baseTax": 216.12, "marginalRate": 0.0675 },
+            { "lowerBound": 11400, "upperBound": 125000, "baseTax": 678.5, "marginalRate": 0.0875 },
+            { "lowerBound": 125000, "upperBound": null, "baseTax": 10618.5, "marginalRate": 0.099 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 9100, "baseTax": 0, "marginalRate": 0.0475 },
+            { "lowerBound": 9100, "upperBound": 22800, "baseTax": 432.25, "marginalRate": 0.0675 },
+            { "lowerBound": 22800, "upperBound": 250000, "baseTax": 1357, "marginalRate": 0.0875 },
+            { "lowerBound": 250000, "upperBound": null, "baseTax": 21237, "marginalRate": 0.099 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 9100, "baseTax": 0, "marginalRate": 0.0475 },
+            { "lowerBound": 9100, "upperBound": 22800, "baseTax": 432.25, "marginalRate": 0.0675 },
+            { "lowerBound": 22800, "upperBound": 250000, "baseTax": 1357, "marginalRate": 0.0875 },
+            { "lowerBound": 250000, "upperBound": null, "baseTax": 21237, "marginalRate": 0.099 }
+          ]
+        }
+      },
+      "localRule": {
+        "strategy": "flat",
+        "taxableBase": "taxableCompensation",
+        "flatRate": 0.001
+      }
+    },
+    {
+      "id": "rhodeIsland",
+      "displayName": "Rhode Island",
+      "shortName": "RI",
+      "stateCode": "RI",
+      "taxLabel": "RI resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Rhode Island resident income tax estimate.",
+      "stateTaxTitle": "RI state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 16450,
+          "marriedJoint": 32900,
+          "headOfHousehold": 22050
+        },
+        "deductionPhaseOut": {
+          "single": { "startIncome": 261000, "reductionRate": 0.552013, "minimum": 0 },
+          "marriedJoint": { "startIncome": 261000, "reductionRate": 1.104027, "minimum": 0 },
+          "headOfHousehold": { "startIncome": 261000, "reductionRate": 0.739933, "minimum": 0 }
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 82050, "baseTax": 0, "marginalRate": 0.0375 },
+            { "lowerBound": 82050, "upperBound": 186450, "baseTax": 3076.88, "marginalRate": 0.0475 },
+            { "lowerBound": 186450, "upperBound": null, "baseTax": 8035.88, "marginalRate": 0.0599 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 82050, "baseTax": 0, "marginalRate": 0.0375 },
+            { "lowerBound": 82050, "upperBound": 186450, "baseTax": 3076.88, "marginalRate": 0.0475 },
+            { "lowerBound": 186450, "upperBound": null, "baseTax": 8035.88, "marginalRate": 0.0599 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 82050, "baseTax": 0, "marginalRate": 0.0375 },
+            { "lowerBound": 82050, "upperBound": 186450, "baseTax": 3076.88, "marginalRate": 0.0475 },
+            { "lowerBound": 186450, "upperBound": null, "baseTax": 8035.88, "marginalRate": 0.0599 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "southCarolina",
+      "displayName": "South Carolina",
+      "shortName": "SC",
+      "stateCode": "SC",
+      "taxLabel": "SC resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple South Carolina resident income tax estimate.",
+      "stateTaxTitle": "SC state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 15000,
+          "marriedJoint": 30000,
+          "headOfHousehold": 22500
+        },
+        "deductionPhaseOut": {
+          "single": { "startIncome": 40000, "reductionRate": 0.272727, "minimum": 0 },
+          "marriedJoint": { "startIncome": 80000, "reductionRate": 0.272727, "minimum": 0 },
+          "headOfHousehold": { "startIncome": 60000, "reductionRate": 0.272727, "minimum": 0 }
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 30000, "baseTax": 0, "marginalRate": 0.0199 },
+            { "lowerBound": 30000, "upperBound": null, "baseTax": 597, "marginalRate": 0.0521 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 30000, "baseTax": 0, "marginalRate": 0.0199 },
+            { "lowerBound": 30000, "upperBound": null, "baseTax": 597, "marginalRate": 0.0521 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 30000, "baseTax": 0, "marginalRate": 0.0199 },
+            { "lowerBound": 30000, "upperBound": null, "baseTax": 597, "marginalRate": 0.0521 }
           ]
         }
       }
@@ -636,6 +1633,45 @@
       }
     },
     {
+      "id": "vermont",
+      "displayName": "Vermont",
+      "shortName": "VT",
+      "stateCode": "VT",
+      "taxLabel": "VT resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Vermont resident income tax estimate. Vermont's 2026 standard deduction isn't published yet, so 2025 amounts are used.",
+      "stateTaxTitle": "VT state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 12950,
+          "marriedJoint": 25900,
+          "headOfHousehold": 16750
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 50750, "baseTax": 0, "marginalRate": 0.0335 },
+            { "lowerBound": 50750, "upperBound": 122850, "baseTax": 1700.12, "marginalRate": 0.066 },
+            { "lowerBound": 122850, "upperBound": 256300, "baseTax": 6458.73, "marginalRate": 0.076 },
+            { "lowerBound": 256300, "upperBound": null, "baseTax": 16600.92, "marginalRate": 0.0875 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 84700, "baseTax": 0, "marginalRate": 0.0335 },
+            { "lowerBound": 84700, "upperBound": 204750, "baseTax": 2837.45, "marginalRate": 0.066 },
+            { "lowerBound": 204750, "upperBound": 312050, "baseTax": 10760.75, "marginalRate": 0.076 },
+            { "lowerBound": 312050, "upperBound": null, "baseTax": 18915.55, "marginalRate": 0.0875 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 68000, "baseTax": 0, "marginalRate": 0.0335 },
+            { "lowerBound": 68000, "upperBound": 175500, "baseTax": 2278, "marginalRate": 0.066 },
+            { "lowerBound": 175500, "upperBound": 284150, "baseTax": 9373, "marginalRate": 0.076 },
+            { "lowerBound": 284150, "upperBound": null, "baseTax": 17630.4, "marginalRate": 0.0875 }
+          ]
+        }
+      }
+    },
+    {
       "id": "virginia",
       "displayName": "Virginia",
       "shortName": "VA",
@@ -670,6 +1706,135 @@
             { "lowerBound": 3000, "upperBound": 5000, "baseTax": 60, "marginalRate": 0.03 },
             { "lowerBound": 5000, "upperBound": 17000, "baseTax": 120, "marginalRate": 0.05 },
             { "lowerBound": 17000, "upperBound": null, "baseTax": 720, "marginalRate": 0.0575 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "washingtonDC",
+      "displayName": "Washington, DC",
+      "shortName": "DC",
+      "stateCode": "DC",
+      "taxLabel": "DC resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple District of Columbia income tax estimate.",
+      "stateTaxTitle": "DC income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "federalTaxableIncome",
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 10000, "baseTax": 0, "marginalRate": 0.04 },
+            { "lowerBound": 10000, "upperBound": 40000, "baseTax": 400, "marginalRate": 0.06 },
+            { "lowerBound": 40000, "upperBound": 60000, "baseTax": 2200, "marginalRate": 0.065 },
+            { "lowerBound": 60000, "upperBound": 250000, "baseTax": 3500, "marginalRate": 0.085 },
+            { "lowerBound": 250000, "upperBound": 500000, "baseTax": 19650, "marginalRate": 0.0925 },
+            { "lowerBound": 500000, "upperBound": 1000000, "baseTax": 42775, "marginalRate": 0.0975 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 91525, "marginalRate": 0.1075 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 10000, "baseTax": 0, "marginalRate": 0.04 },
+            { "lowerBound": 10000, "upperBound": 40000, "baseTax": 400, "marginalRate": 0.06 },
+            { "lowerBound": 40000, "upperBound": 60000, "baseTax": 2200, "marginalRate": 0.065 },
+            { "lowerBound": 60000, "upperBound": 250000, "baseTax": 3500, "marginalRate": 0.085 },
+            { "lowerBound": 250000, "upperBound": 500000, "baseTax": 19650, "marginalRate": 0.0925 },
+            { "lowerBound": 500000, "upperBound": 1000000, "baseTax": 42775, "marginalRate": 0.0975 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 91525, "marginalRate": 0.1075 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 10000, "baseTax": 0, "marginalRate": 0.04 },
+            { "lowerBound": 10000, "upperBound": 40000, "baseTax": 400, "marginalRate": 0.06 },
+            { "lowerBound": 40000, "upperBound": 60000, "baseTax": 2200, "marginalRate": 0.065 },
+            { "lowerBound": 60000, "upperBound": 250000, "baseTax": 3500, "marginalRate": 0.085 },
+            { "lowerBound": 250000, "upperBound": 500000, "baseTax": 19650, "marginalRate": 0.0925 },
+            { "lowerBound": 500000, "upperBound": 1000000, "baseTax": 42775, "marginalRate": 0.0975 },
+            { "lowerBound": 1000000, "upperBound": null, "baseTax": 91525, "marginalRate": 0.1075 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "westVirginia",
+      "displayName": "West Virginia",
+      "shortName": "WV",
+      "stateCode": "WV",
+      "taxLabel": "WV resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple West Virginia resident income tax estimate.",
+      "stateTaxTitle": "WV state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 2000,
+          "marriedJoint": 4000,
+          "headOfHousehold": 2000
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 10000, "baseTax": 0, "marginalRate": 0.0211 },
+            { "lowerBound": 10000, "upperBound": 25000, "baseTax": 211, "marginalRate": 0.0281 },
+            { "lowerBound": 25000, "upperBound": 40000, "baseTax": 632.5, "marginalRate": 0.0316 },
+            { "lowerBound": 40000, "upperBound": 60000, "baseTax": 1106.5, "marginalRate": 0.0422 },
+            { "lowerBound": 60000, "upperBound": null, "baseTax": 1950.5, "marginalRate": 0.0458 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 10000, "baseTax": 0, "marginalRate": 0.0211 },
+            { "lowerBound": 10000, "upperBound": 25000, "baseTax": 211, "marginalRate": 0.0281 },
+            { "lowerBound": 25000, "upperBound": 40000, "baseTax": 632.5, "marginalRate": 0.0316 },
+            { "lowerBound": 40000, "upperBound": 60000, "baseTax": 1106.5, "marginalRate": 0.0422 },
+            { "lowerBound": 60000, "upperBound": null, "baseTax": 1950.5, "marginalRate": 0.0458 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 10000, "baseTax": 0, "marginalRate": 0.0211 },
+            { "lowerBound": 10000, "upperBound": 25000, "baseTax": 211, "marginalRate": 0.0281 },
+            { "lowerBound": 25000, "upperBound": 40000, "baseTax": 632.5, "marginalRate": 0.0316 },
+            { "lowerBound": 40000, "upperBound": 60000, "baseTax": 1106.5, "marginalRate": 0.0422 },
+            { "lowerBound": 60000, "upperBound": null, "baseTax": 1950.5, "marginalRate": 0.0458 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wisconsin",
+      "displayName": "Wisconsin",
+      "shortName": "WI",
+      "stateCode": "WI",
+      "taxLabel": "WI resident tax",
+      "assumptionLabel": "Estimated take-home uses 2026 federal, FICA, and a simple Wisconsin resident income tax estimate. Head of household uses the single standard deduction schedule.",
+      "stateTaxTitle": "WI state income tax",
+      "localTaxTitle": null,
+      "stateRule": {
+        "strategy": "progressive",
+        "taxableBase": "taxableCompensation",
+        "standardDeductions": {
+          "single": 14660,
+          "marriedJoint": 27240,
+          "headOfHousehold": 14660
+        },
+        "deductionPhaseOut": {
+          "single": { "startIncome": 20120, "reductionRate": 0.12, "minimum": 700 },
+          "marriedJoint": { "startIncome": 29040, "reductionRate": 0.19778, "minimum": 1400 },
+          "headOfHousehold": { "startIncome": 20120, "reductionRate": 0.12, "minimum": 700 }
+        },
+        "brackets": {
+          "single": [
+            { "lowerBound": 0, "upperBound": 15110, "baseTax": 0, "marginalRate": 0.035 },
+            { "lowerBound": 15110, "upperBound": 51950, "baseTax": 528.85, "marginalRate": 0.044 },
+            { "lowerBound": 51950, "upperBound": 332720, "baseTax": 2149.81, "marginalRate": 0.053 },
+            { "lowerBound": 332720, "upperBound": null, "baseTax": 17030.62, "marginalRate": 0.0765 }
+          ],
+          "marriedJoint": [
+            { "lowerBound": 0, "upperBound": 20150, "baseTax": 0, "marginalRate": 0.035 },
+            { "lowerBound": 20150, "upperBound": 69260, "baseTax": 705.25, "marginalRate": 0.044 },
+            { "lowerBound": 69260, "upperBound": 443630, "baseTax": 2866.09, "marginalRate": 0.053 },
+            { "lowerBound": 443630, "upperBound": null, "baseTax": 22707.7, "marginalRate": 0.0765 }
+          ],
+          "headOfHousehold": [
+            { "lowerBound": 0, "upperBound": 15110, "baseTax": 0, "marginalRate": 0.035 },
+            { "lowerBound": 15110, "upperBound": 51950, "baseTax": 528.85, "marginalRate": 0.044 },
+            { "lowerBound": 51950, "upperBound": 332720, "baseTax": 2149.81, "marginalRate": 0.053 },
+            { "lowerBound": 332720, "upperBound": null, "baseTax": 17030.62, "marginalRate": 0.0765 }
           ]
         }
       }

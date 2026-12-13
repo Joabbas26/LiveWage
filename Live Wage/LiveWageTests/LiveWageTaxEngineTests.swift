@@ -114,6 +114,88 @@ final class LiveWageTaxEngineTests: XCTestCase {
         XCTAssertEqual(taxEstimate(for: singleFiler(earning: 100_000, in: colorado), year: 2026).stateIncomeTax, 3_691.60, accuracy: 0.01)
     }
 
+    func testAlabamaSubtractsFederalIncomeTax() {
+        let estimate = taxEstimate(for: singleFiler(earning: 85_000, in: LocationOption(rawValue: "alabama")), year: 2026)
+
+        // $85,000 less the $4,000 minimum deduction and $9,870 federal tax: $110 + 5% over $3,000.
+        XCTAssertEqual(estimate.federalIncomeTax, 9_870, accuracy: 0.01)
+        XCTAssertEqual(estimate.stateIncomeTax, 3_516.50, accuracy: 0.01)
+    }
+
+    func testConnecticutPhasesOutExemptionAndAddsBackLowBracketBenefit() {
+        let estimate = taxEstimate(for: singleFiler(earning: 85_000, in: LocationOption(rawValue: "connecticut")), year: 2026)
+
+        // The $15,000 exemption is gone above $45,000, so $3,925 of bracket tax
+        // plus the 2% phase-out add-back of 0.5% over $56,500.
+        XCTAssertEqual(estimate.stateIncomeTax, 4_067.50, accuracy: 0.01)
+    }
+
+    func testArkansasMovesToUpperTableAboveNinetyFourThousand() {
+        let arkansas = LocationOption(rawValue: "arkansas")
+
+        // Standard table: 3.7% less $367.20 on $82,530, less the $29 credit.
+        XCTAssertEqual(taxEstimate(for: singleFiler(earning: 85_000, in: arkansas), year: 2026).stateIncomeTax, 2_657.41, accuracy: 0.01)
+
+        // Upper table: 2% on the first $4,700 and 3.7% above it on $147,530, less the $29 credit.
+        XCTAssertEqual(taxEstimate(for: singleFiler(earning: 150_000, in: arkansas), year: 2026).stateIncomeTax, 5_349.71, accuracy: 0.01)
+    }
+
+    func testOregonCapsFederalSubtractionAndAddsTransitTax() {
+        let oregon = LocationOption(rawValue: "oregon")
+
+        // $85,000 less $2,910 and the $8,750 federal tax cap, less the $263 exemption credit.
+        let estimate = taxEstimate(for: singleFiler(earning: 85_000, in: oregon), year: 2026)
+        XCTAssertEqual(estimate.stateIncomeTax, 5_835.25, accuracy: 0.01)
+        XCTAssertEqual(estimate.localIncomeTax, 85, accuracy: 0.01)
+
+        // Above $100,000 the exemption credit is no longer allowed.
+        XCTAssertEqual(taxEstimate(for: singleFiler(earning: 120_000, in: oregon), year: 2026).stateIncomeTax, 9_160.75, accuracy: 0.01)
+    }
+
+    func testSouthCarolinaPhasesOutIncomeAdjustedDeduction() {
+        let estimate = taxEstimate(for: singleFiler(earning: 60_000, in: LocationOption(rawValue: "southCarolina")), year: 2026)
+
+        // SCIAD: $15,000 less 15/55 of the $20,000 over $40,000; then 5.21% less $966.
+        XCTAssertEqual(estimate.stateIncomeTax, 1_662.68, accuracy: 0.01)
+    }
+
+    func testWisconsinShrinksStandardDeductionWithIncome() {
+        let estimate = taxEstimate(for: singleFiler(earning: 60_000, in: LocationOption(rawValue: "wisconsin")), year: 2026)
+
+        // $13,960 less 12% over $20,120, plus the $700 exemption; then $528.85 + 4.4% over $15,110.
+        XCTAssertEqual(estimate.stateIncomeTax, 2_069.54, accuracy: 0.01)
+    }
+
+    func testMarylandAddsCountyTaxOnStateTaxableIncome() {
+        let estimate = taxEstimate(for: singleFiler(earning: 85_000, in: LocationOption(rawValue: "maryland")), year: 2026)
+
+        // $78,450 taxable after the $3,350 deduction and $3,200 exemption; county tax at 3.20%.
+        XCTAssertEqual(estimate.stateIncomeTax, 3_673.88, accuracy: 0.01)
+        XCTAssertEqual(estimate.localIncomeTax, 2_510.40, accuracy: 0.01)
+    }
+
+    func testHawaiiUsesAct24RatesIn2027() {
+        let hawaii = LocationOption(rawValue: "hawaii")
+
+        // $75,856 taxable after the $8,000 deduction and $1,144 exemption.
+        XCTAssertEqual(taxEstimate(for: singleFiler(earning: 85_000, in: hawaii), year: 2026).stateIncomeTax, 4_656.26, accuracy: 0.01)
+        XCTAssertEqual(taxEstimate(for: singleFiler(earning: 85_000, in: hawaii), year: 2027).stateIncomeTax, 4_151.23, accuracy: 0.01)
+    }
+
+    func testRhodeIslandAddsHighIncomeSurtaxIn2027() {
+        let estimate = taxEstimate(for: singleFiler(earning: 1_200_000, in: LocationOption(rawValue: "rhodeIsland")), year: 2027)
+
+        // No deduction this far above the phase-out; 5.99% to $1M, then 6.99% with the 1% surtax.
+        XCTAssertEqual(estimate.stateIncomeTax, 70_645.38, accuracy: 0.01)
+    }
+
+    func testNewYorkStateOutsideNYCSkipsCityTax() {
+        let estimate = taxEstimate(for: singleFiler(earning: 85_000, in: LocationOption(rawValue: "newYorkState")), year: 2026)
+
+        XCTAssertEqual(estimate.stateIncomeTax, 3_993.40, accuracy: 0.01)
+        XCTAssertEqual(estimate.localIncomeTax, 0, accuracy: 0.01)
+    }
+
     private func taxEstimate(for configuration: EarningsConfiguration, year: Int) -> EarningsEstimate {
         LiveWageTaxEngine.estimate(
             for: configuration,

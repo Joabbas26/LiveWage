@@ -46,6 +46,17 @@ final class LiveWageTaxCatalogTests: XCTestCase {
         XCTAssertEqual(catalog2027.table.retirementDeferralLimit, 25_500)
     }
 
+    func testEveryBundledYearCoversTheSameLocations() {
+        let expected = Set(LocationOption.bootstrapCases.map(\.rawValue))
+        XCTAssertEqual(expected.count, 52)
+
+        for year in LiveWageTaxTable.bundledYears(in: .main) {
+            let catalog = LiveWageTaxCatalog(bundle: .main, taxYear: year)
+            XCTAssertNil(catalog.loadingIssue, "\(year)")
+            XCTAssertEqual(Set(catalog.availableLocations.map(\.rawValue)), expected, "\(year)")
+        }
+    }
+
     func testUnknownLocationGetsSafePlaceholderProfile() {
         let catalog = LiveWageTaxCatalog(table: .fallbackBaseline())
         let location = LocationOption(rawValue: "unknownPlace")

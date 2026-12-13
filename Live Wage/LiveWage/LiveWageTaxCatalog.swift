@@ -264,6 +264,14 @@ struct TaxRule: Decodable {
     let highIncomeFlatRate: Double?
     let recapture: FilingStatusValues<RecaptureProfile>?
     let exemption: ExemptionRule?
+    // Shrinks standardDeductions as income rises (CT, MD, ME, RI, SC, WI and others).
+    let deductionPhaseOut: FilingStatusValues<IncomePhaseOut>?
+    // Shrinks personalCredits as income rises (Oregon's exemption credit).
+    let creditPhaseOut: FilingStatusValues<IncomePhaseOut>?
+    // Lets the state subtract federal income tax from its base (Alabama, Oregon).
+    let federalTaxSubtraction: FederalTaxSubtraction?
+    // Extra tax that phases in with income on top of the brackets (CT benefit recapture, Arkansas's upper table).
+    let addBacks: FilingStatusValues<[TaxAddBack]>?
 
     static let none = TaxRule(
         strategy: .none,
@@ -277,7 +285,11 @@ struct TaxRule: Decodable {
         highIncomeFlatThreshold: nil,
         highIncomeFlatRate: nil,
         recapture: nil,
-        exemption: nil
+        exemption: nil,
+        deductionPhaseOut: nil,
+        creditPhaseOut: nil,
+        federalTaxSubtraction: nil,
+        addBacks: nil
     )
 }
 
@@ -308,6 +320,26 @@ struct ExemptionRule: Decodable {
     let amount: Double
     let singleThreshold: Double
     let marriedJointThreshold: Double
+}
+
+// The amount drops by reductionRate for each dollar of income above startIncome, but not below minimum.
+struct IncomePhaseOut: Decodable {
+    let startIncome: Double
+    let reductionRate: Double
+    let minimum: Double
+}
+
+// Without limits the whole federal income tax is subtracted.
+struct FederalTaxSubtraction: Decodable {
+    let limits: FilingStatusValues<Double>?
+    let limitPhaseOut: FilingStatusValues<IncomePhaseOut>?
+}
+
+// Adds rate × (income − startIncome) of tax once income passes startIncome, up to maximum.
+struct TaxAddBack: Decodable {
+    let startIncome: Double
+    let rate: Double
+    let maximum: Double
 }
 
 struct RecaptureProfile: Decodable {
