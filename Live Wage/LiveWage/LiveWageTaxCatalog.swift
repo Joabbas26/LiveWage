@@ -42,9 +42,11 @@ struct LiveWageTaxCatalog {
         self.profilesByID = Dictionary(uniqueKeysWithValues: table.locations.map { ($0.id, $0) })
     }
 
-    init(bundle: Bundle) {
+    // Loads the bundled table for the given year, so a release that bundles next year's rules
+    // switches over on January 1 without an app update.
+    init(bundle: Bundle, taxYear: Int = Calendar(identifier: .gregorian).component(.year, from: .now)) {
         do {
-            let table = try LiveWageTaxTable.loadBundled(bundle: bundle)
+            let table = try LiveWageTaxTable.loadBundled(bundle: bundle, taxYear: taxYear)
             self.init(table: table)
         } catch {
             taxCatalogLogger.error("Tax catalog fallback engaged: \(error.localizedDescription, privacy: .public)")
@@ -88,13 +90,33 @@ struct LiveWageTaxCatalog {
 }
 
 struct LiveWageTaxTable: Decodable {
+    static let resourcePrefix = "LiveWageTaxData"
+
     let taxYear: Int
     let federal: FederalTaxTable
     let fica: FICATaxTable
+    let retirementDeferralLimit: Double
     let locations: [LocationTaxProfile]
 
-    static func loadBundled(bundle: Bundle = .main) throws -> LiveWageTaxTable {
-        guard let url = bundle.url(forResource: "LiveWageTaxData2025", withExtension: "json") else {
+    // Years with a bundled LiveWageTaxData<year>.json, oldest first.
+    static func bundledYears(in bundle: Bundle) -> [Int] {
+        (bundle.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
+            .map { $0.deletingPathExtension().lastPathComponent }
+            .filter { $0.hasPrefix(resourcePrefix) }
+            .compactMap { Int($0.dropFirst(resourcePrefix.count)) }
+            .sorted()
+    }
+
+    // The newest table that isn't for a later year; before the first bundled year, the earliest one.
+    static func bestYear(for taxYear: Int, among years: [Int]) -> Int? {
+        years.last(where: { $0 <= taxYear }) ?? years.first
+    }
+
+    static func loadBundled(bundle: Bundle = .main, taxYear: Int) throws -> LiveWageTaxTable {
+        guard
+            let year = bestYear(for: taxYear, among: bundledYears(in: bundle)),
+            let url = bundle.url(forResource: "\(resourcePrefix)\(year)", withExtension: "json")
+        else {
             throw LiveWageTaxCatalogDataError.missingBundledFile
         }
 
@@ -108,46 +130,46 @@ struct LiveWageTaxTable: Decodable {
 
     static func fallbackBaseline() -> LiveWageTaxTable {
         LiveWageTaxTable(
-            taxYear: 2025,
+            taxYear: 2026,
             federal: FederalTaxTable(
                 standardDeductions: FilingStatusValues(
-                    single: 15_750,
-                    marriedJoint: 31_500,
-                    headOfHousehold: 23_625
+                    single: 16_100,
+                    marriedJoint: 32_200,
+                    headOfHousehold: 24_150
                 ),
                 brackets: FilingStatusValues(
                     single: [
-                        TaxFormula(lowerBound: 0, upperBound: 11_925, baseTax: 0, marginalRate: 0.10),
-                        TaxFormula(lowerBound: 11_925, upperBound: 48_475, baseTax: 1_192.5, marginalRate: 0.12),
-                        TaxFormula(lowerBound: 48_475, upperBound: 103_350, baseTax: 5_578.5, marginalRate: 0.22),
-                        TaxFormula(lowerBound: 103_350, upperBound: 197_300, baseTax: 17_651, marginalRate: 0.24),
-                        TaxFormula(lowerBound: 197_300, upperBound: 250_525, baseTax: 40_199, marginalRate: 0.32),
-                        TaxFormula(lowerBound: 250_525, upperBound: 626_350, baseTax: 57_231, marginalRate: 0.35),
-                        TaxFormula(lowerBound: 626_350, upperBound: nil, baseTax: 188_769.75, marginalRate: 0.37)
+                        TaxFormula(lowerBound: 0, upperBound: 12_400, baseTax: 0, marginalRate: 0.10),
+                        TaxFormula(lowerBound: 12_400, upperBound: 50_400, baseTax: 1_240, marginalRate: 0.12),
+                        TaxFormula(lowerBound: 50_400, upperBound: 105_700, baseTax: 5_800, marginalRate: 0.22),
+                        TaxFormula(lowerBound: 105_700, upperBound: 201_775, baseTax: 17_966, marginalRate: 0.24),
+                        TaxFormula(lowerBound: 201_775, upperBound: 256_225, baseTax: 41_024, marginalRate: 0.32),
+                        TaxFormula(lowerBound: 256_225, upperBound: 640_600, baseTax: 58_448, marginalRate: 0.35),
+                        TaxFormula(lowerBound: 640_600, upperBound: nil, baseTax: 192_979.25, marginalRate: 0.37)
                     ],
                     marriedJoint: [
-                        TaxFormula(lowerBound: 0, upperBound: 23_850, baseTax: 0, marginalRate: 0.10),
-                        TaxFormula(lowerBound: 23_850, upperBound: 96_950, baseTax: 2_385, marginalRate: 0.12),
-                        TaxFormula(lowerBound: 96_950, upperBound: 206_700, baseTax: 11_157, marginalRate: 0.22),
-                        TaxFormula(lowerBound: 206_700, upperBound: 394_600, baseTax: 35_302, marginalRate: 0.24),
-                        TaxFormula(lowerBound: 394_600, upperBound: 501_050, baseTax: 80_398, marginalRate: 0.32),
-                        TaxFormula(lowerBound: 501_050, upperBound: 751_600, baseTax: 114_462, marginalRate: 0.35),
-                        TaxFormula(lowerBound: 751_600, upperBound: nil, baseTax: 202_154.5, marginalRate: 0.37)
+                        TaxFormula(lowerBound: 0, upperBound: 24_800, baseTax: 0, marginalRate: 0.10),
+                        TaxFormula(lowerBound: 24_800, upperBound: 100_800, baseTax: 2_480, marginalRate: 0.12),
+                        TaxFormula(lowerBound: 100_800, upperBound: 211_400, baseTax: 11_600, marginalRate: 0.22),
+                        TaxFormula(lowerBound: 211_400, upperBound: 403_550, baseTax: 35_932, marginalRate: 0.24),
+                        TaxFormula(lowerBound: 403_550, upperBound: 512_450, baseTax: 82_048, marginalRate: 0.32),
+                        TaxFormula(lowerBound: 512_450, upperBound: 768_700, baseTax: 116_896, marginalRate: 0.35),
+                        TaxFormula(lowerBound: 768_700, upperBound: nil, baseTax: 206_583.5, marginalRate: 0.37)
                     ],
                     headOfHousehold: [
-                        TaxFormula(lowerBound: 0, upperBound: 17_000, baseTax: 0, marginalRate: 0.10),
-                        TaxFormula(lowerBound: 17_000, upperBound: 64_850, baseTax: 1_700, marginalRate: 0.12),
-                        TaxFormula(lowerBound: 64_850, upperBound: 103_350, baseTax: 7_442, marginalRate: 0.22),
-                        TaxFormula(lowerBound: 103_350, upperBound: 197_300, baseTax: 15_912, marginalRate: 0.24),
-                        TaxFormula(lowerBound: 197_300, upperBound: 250_500, baseTax: 38_460, marginalRate: 0.32),
-                        TaxFormula(lowerBound: 250_500, upperBound: 626_350, baseTax: 55_484, marginalRate: 0.35),
-                        TaxFormula(lowerBound: 626_350, upperBound: nil, baseTax: 187_031.5, marginalRate: 0.37)
+                        TaxFormula(lowerBound: 0, upperBound: 17_700, baseTax: 0, marginalRate: 0.10),
+                        TaxFormula(lowerBound: 17_700, upperBound: 67_450, baseTax: 1_770, marginalRate: 0.12),
+                        TaxFormula(lowerBound: 67_450, upperBound: 105_700, baseTax: 7_740, marginalRate: 0.22),
+                        TaxFormula(lowerBound: 105_700, upperBound: 201_750, baseTax: 16_155, marginalRate: 0.24),
+                        TaxFormula(lowerBound: 201_750, upperBound: 256_200, baseTax: 39_207, marginalRate: 0.32),
+                        TaxFormula(lowerBound: 256_200, upperBound: 640_600, baseTax: 56_631, marginalRate: 0.35),
+                        TaxFormula(lowerBound: 640_600, upperBound: nil, baseTax: 191_171, marginalRate: 0.37)
                     ]
                 )
             ),
             fica: FICATaxTable(
                 socialSecurityRate: 0.062,
-                socialSecurityWageBase: 176_100,
+                socialSecurityWageBase: 184_500,
                 medicareRate: 0.0145,
                 additionalMedicareRate: 0.009,
                 additionalMedicareThresholds: FilingStatusValues(
@@ -156,6 +178,7 @@ struct LiveWageTaxTable: Decodable {
                     headOfHousehold: 200_000
                 )
             ),
+            retirementDeferralLimit: 24_500,
             locations: []
         )
     }
@@ -168,9 +191,9 @@ enum LiveWageTaxCatalogDataError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingBundledFile:
-            return "LiveWageTaxData2025.json is missing from the app bundle."
+            return "No bundled tax data file was found in the app bundle."
         case .decodeFailed(let message):
-            return "Unable to decode LiveWageTaxData2025.json: \(message)"
+            return "Unable to decode the bundled tax data: \(message)"
         }
     }
 }
@@ -241,6 +264,14 @@ struct TaxRule: Decodable {
     let highIncomeFlatRate: Double?
     let recapture: FilingStatusValues<RecaptureProfile>?
     let exemption: ExemptionRule?
+    // Shrinks standardDeductions as income rises (CT, MD, ME, RI, SC, WI and others).
+    let deductionPhaseOut: FilingStatusValues<IncomePhaseOut>?
+    // Shrinks personalCredits as income rises (Oregon's exemption credit).
+    let creditPhaseOut: FilingStatusValues<IncomePhaseOut>?
+    // Lets the state subtract federal income tax from its base (Alabama, Oregon).
+    let federalTaxSubtraction: FederalTaxSubtraction?
+    // Extra tax that phases in with income on top of the brackets (CT benefit recapture, Arkansas's upper table).
+    let addBacks: FilingStatusValues<[TaxAddBack]>?
 
     static let none = TaxRule(
         strategy: .none,
@@ -254,7 +285,11 @@ struct TaxRule: Decodable {
         highIncomeFlatThreshold: nil,
         highIncomeFlatRate: nil,
         recapture: nil,
-        exemption: nil
+        exemption: nil,
+        deductionPhaseOut: nil,
+        creditPhaseOut: nil,
+        federalTaxSubtraction: nil,
+        addBacks: nil
     )
 }
 
@@ -285,6 +320,26 @@ struct ExemptionRule: Decodable {
     let amount: Double
     let singleThreshold: Double
     let marriedJointThreshold: Double
+}
+
+// The amount drops by reductionRate for each dollar of income above startIncome, but not below minimum.
+struct IncomePhaseOut: Decodable {
+    let startIncome: Double
+    let reductionRate: Double
+    let minimum: Double
+}
+
+// Without limits the whole federal income tax is subtracted.
+struct FederalTaxSubtraction: Decodable {
+    let limits: FilingStatusValues<Double>?
+    let limitPhaseOut: FilingStatusValues<IncomePhaseOut>?
+}
+
+// Adds rate × (income − startIncome) of tax once income passes startIncome, up to maximum.
+struct TaxAddBack: Decodable {
+    let startIncome: Double
+    let rate: Double
+    let maximum: Double
 }
 
 struct RecaptureProfile: Decodable {

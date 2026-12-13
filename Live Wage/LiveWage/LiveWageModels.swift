@@ -174,24 +174,48 @@ struct LocationOption: RawRepresentable, CaseIterable, Codable, Identifiable, Eq
         .massachusetts,
         .colorado,
         .pennsylvania,
+        LocationOption(rawValue: "alabama"),
         LocationOption(rawValue: "alaska"),
         LocationOption(rawValue: "arizona"),
+        LocationOption(rawValue: "arkansas"),
+        LocationOption(rawValue: "connecticut"),
+        LocationOption(rawValue: "delaware"),
         LocationOption(rawValue: "georgia"),
+        LocationOption(rawValue: "hawaii"),
         LocationOption(rawValue: "idaho"),
         LocationOption(rawValue: "indiana"),
         LocationOption(rawValue: "iowa"),
+        LocationOption(rawValue: "kansas"),
         LocationOption(rawValue: "kentucky"),
         LocationOption(rawValue: "louisiana"),
+        LocationOption(rawValue: "maine"),
+        LocationOption(rawValue: "maryland"),
         LocationOption(rawValue: "michigan"),
+        LocationOption(rawValue: "minnesota"),
         LocationOption(rawValue: "mississippi"),
+        LocationOption(rawValue: "missouri"),
+        LocationOption(rawValue: "montana"),
+        LocationOption(rawValue: "nebraska"),
         LocationOption(rawValue: "nevada"),
         LocationOption(rawValue: "newHampshire"),
+        LocationOption(rawValue: "newJersey"),
+        LocationOption(rawValue: "newMexico"),
+        LocationOption(rawValue: "newYorkState"),
         LocationOption(rawValue: "northCarolina"),
+        LocationOption(rawValue: "northDakota"),
         LocationOption(rawValue: "ohio"),
+        LocationOption(rawValue: "oklahoma"),
+        LocationOption(rawValue: "oregon"),
+        LocationOption(rawValue: "rhodeIsland"),
+        LocationOption(rawValue: "southCarolina"),
         LocationOption(rawValue: "southDakota"),
         LocationOption(rawValue: "tennessee"),
         LocationOption(rawValue: "utah"),
+        LocationOption(rawValue: "vermont"),
         LocationOption(rawValue: "virginia"),
+        LocationOption(rawValue: "washingtonDC"),
+        LocationOption(rawValue: "westVirginia"),
+        LocationOption(rawValue: "wisconsin"),
         LocationOption(rawValue: "wyoming")
     ]
 
@@ -261,7 +285,10 @@ struct LocationOption: RawRepresentable, CaseIterable, Codable, Identifiable, Eq
 }
 
 struct EarningsConfiguration: Codable, Equatable {
-    static let retirementDeferralLimit = 23_500.0
+    // Comes from the bundled tax table for the current year.
+    static var retirementDeferralLimit: Double {
+        LiveWageTaxEngine.retirementDeferralLimit
+    }
 
     var salaryAmount: Double
     var payFrequency: PayFrequency

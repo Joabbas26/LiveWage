@@ -268,7 +268,7 @@ final class LiveWageStore {
 
     var payrollAssumptionsLabel: String {
         var notes = [
-            "Traditional retirement deferrals are capped at \(EarningsConfiguration.retirementDeferralLimit.currencyString) for 2025 before catch-up contributions.",
+            "Traditional retirement deferrals are capped at \(EarningsConfiguration.retirementDeferralLimit.currencyString) for \(String(LiveWageTaxEngine.taxYear)) before catch-up contributions.",
             "Savings goal progress is based on the recorded take-home you have tracked in this stream."
         ]
 
