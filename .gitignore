@@ -8,3 +8,7 @@ build/
 
 # macOS
 .DS_Store
+
+# App Store screenshot tooling
+design/app-store/vendor/
+design/app-store/build/
